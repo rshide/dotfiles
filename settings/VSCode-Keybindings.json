@@ -1,8 +1,5 @@
 [
-    {
-        "key": "cmd+b",
-        "command": "code-runner.run"
-    },
+    // VS Code keybindings for editor/window workflow preferences.
     {
         "key": "shift+cmd+k",
         "command": "workbench.action.toggleSidebarVisibility"

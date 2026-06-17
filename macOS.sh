@@ -1,25 +1,16 @@
 #!/usr/bin/env zsh
+# Apply macOS preferences that are safe to rerun.
 
-xcode-select --install
+set -euo pipefail
 
-echo "Complete the installation of Xcode Command Line Tools before proceeding."
-echo "Press enter to continue..."
-read
+###############################################################################
+# Finder                                                                      #
+###############################################################################
 
-# Set scroll as traditional instead of natural
-defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false && killall Finder
+# Finder: show hidden files by default
+defaults write com.apple.finder AppleShowAllFiles -bool true
 
-# Get the absolute path to the image
-IMAGE_PATH="${HOME}/dotfiles/settings/Desktop.png"
+# Finder: show path bar
+defaults write com.apple.finder ShowPathbar -bool true
 
-# AppleScript command to set the desktop background
-osascript <<EOF
-tell application "System Events"
-    set desktopCount to count of desktops
-    repeat with desktopNumber from 1 to desktopCount
-        tell desktop desktopNumber
-            set picture to "$IMAGE_PATH"
-        end tell
-    end repeat
-end tell
-EOF
+killall Finder || true

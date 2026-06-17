@@ -1,6 +1,4 @@
-
-# Set PATHS
+# Login shell setup: add Homebrew to PATH when installed.
 if [ -x "/opt/homebrew/bin/brew" ]; then
-    # For Apple Silicon Macs
-    export PATH="/opt/homebrew/bin:$PATH"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
 fi

@@ -1,25 +1,33 @@
 #!/usr/bin/env zsh
+# Install VS Code extensions and copy user settings/keybindings.
 
-# Check if Homebrew's bin exists and if it's not already in the PATH
+set -euo pipefail
+
 if [ -x "/opt/homebrew/bin/brew" ] && [[ ":$PATH:" != *":/opt/homebrew/bin:"* ]]; then
-    export PATH="/opt/homebrew/bin:$PATH"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Install VS Code Extensions
+if ! command -v code &>/dev/null; then
+    echo "VS Code CLI not found. Open VS Code and install the 'code' shell command, then rerun this script."
+    exit 0
+fi
+
 extensions=(
+    eamodio.gitlens
+    mermaidchart.vscode-mermaid-chart
+    ms-azuretools.vscode-docker
+    ms-mssql.mssql
     ms-python.python
-    ms-python.pylint
-    ms-python.vscode-pylance
-    ms-python.debugpy
+    charliermarsh.ruff
     GitHub.copilot
-    ms-vscode.Theme-PredawnKit
-    teabyii.ayu
-    formulahendry.code-runner
+    GitHub.copilot-chat
+    postman.postman-for-vscode
     esbenp.prettier-vscode
-    znck.grammarly
+    foxundermoon.shell-format
+    tamasfe.even-better-toml
+    redhat.vscode-yaml
 )
 
-# Get a list of all currently installed extensions.
 installed_extensions=$(code --list-extensions)
 
 for extension in "${extensions[@]}"; do
@@ -31,28 +39,18 @@ for extension in "${extensions[@]}"; do
     fi
 done
 
-echo "VS Code extensions have been installed."
+VSCODE_USER_SETTINGS_DIR="${HOME}/Library/Application Support/Code/User"
+mkdir -p "$VSCODE_USER_SETTINGS_DIR"
 
-# Define the target directory for VS Code user settings on macOS
-VSCODE_USER_SETTINGS_DIR="${HOME}/Library/Application Support/Code/User/"
-
-# Check if VS Code settings directory exists
-if [ -d "$VSCODE_USER_SETTINGS_DIR" ]; then
-    # Backup existing settings.json and keybindings.json, if they exist
+if [ -f "${VSCODE_USER_SETTINGS_DIR}/settings.json" ]; then
     cp "${VSCODE_USER_SETTINGS_DIR}/settings.json" "${VSCODE_USER_SETTINGS_DIR}/settings.json.backup"
-    cp "${VSCODE_USER_SETTINGS_DIR}/keybindings.json" "${VSCODE_USER_SETTINGS_DIR}/keybindings.json.backup"
-
-    # Copy your custom settings.json and keybindings.json to the VS Code settings directory
-    cp "settings/VSCode-Settings.json" "${VSCODE_USER_SETTINGS_DIR}/settings.json"
-    cp "settings/VSCode-Keybindings.json" "${VSCODE_USER_SETTINGS_DIR}/keybindings.json"
-
-    echo "VS Code settings and keybindings have been updated."
-else
-    echo "VS Code user settings directory does not exist. Please ensure VS Code is installed."
 fi
 
-# Open VS Code to sign-in to extensions
-code .
-echo "Login to extensions (Copilot, Grammarly, etc) within VS Code."
-echo "Press enter to continue..."
-read
+if [ -f "${VSCODE_USER_SETTINGS_DIR}/keybindings.json" ]; then
+    cp "${VSCODE_USER_SETTINGS_DIR}/keybindings.json" "${VSCODE_USER_SETTINGS_DIR}/keybindings.json.backup"
+fi
+
+cp "settings/VSCode-Settings.json" "${VSCODE_USER_SETTINGS_DIR}/settings.json"
+cp "settings/VSCode-Keybindings.json" "${VSCODE_USER_SETTINGS_DIR}/keybindings.json"
+
+echo "VS Code extensions, settings, and keybindings are configured."

@@ -1,0 +1,51 @@
+# Shared Ruff defaults for Python projects.
+
+line-length = 120
+
+[lint]
+extend-select = [
+    "F",      # Pyflakes
+    "W",      # pycodestyle warnings
+    "E",      # pycodestyle errors
+    "I",      # import sorting
+    "UP",     # pyupgrade
+    "C4",     # comprehensions
+    "FA",     # future annotations
+    "ISC",    # implicit string concatenation
+    "ICN",    # import conventions
+    "RET",    # returns
+    "SIM",    # simplifications
+    "TID",    # tidy imports
+    "TC",     # type-checking imports
+    "PTH",    # pathlib
+    "TD",     # TODO hygiene
+    "A",      # builtin shadowing
+    "BLE",    # blind exceptions
+    "S",      # security checks
+    "COM",    # trailing commas
+    "DTZ",    # timezone-aware datetimes
+    "FBT",    # boolean traps
+    "N",      # naming
+    "B",      # bugbear
+    "RUF",    # Ruff-specific rules
+    "PL",     # Pylint-derived rules
+]
+
+ignore = [
+    "COM812", # conflicts with ruff format
+    "ISC001", # conflicts with ruff format
+]
+
+[lint.per-file-ignores]
+"tests/**" = [
+    "S101",    # assert is expected in tests
+    "S105",    # test credential names are not real secrets
+    "S106",    # test credential arguments are not real secrets
+    "PLR2004", # magic values are common in tests
+]
+"**/tests/**" = [
+    "S101",    # assert is expected in tests
+    "S105",    # test credential names are not real secrets
+    "S106",    # test credential arguments are not real secrets
+    "PLR2004", # magic values are common in tests
+]

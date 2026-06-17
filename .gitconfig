@@ -1,0 +1,7 @@
+# Shared Git defaults; keep private or machine-specific values out of this file.
+[init]
+    defaultBranch = main
+
+[user]
+    email = 32021884+rshide@users.noreply.github.com
+    name = Rickey Shideler
