@@ -29,7 +29,7 @@ packages=(
     mssql-tools18
 )
 
-apps=(
+casks=(
     visual-studio-code
     docker-desktop
     obsidian
@@ -39,15 +39,20 @@ apps=(
     copilot-cli
     codex
     cmux
-)
-
-fonts=(
     font-source-code-pro
 )
 
+install_casks() {
+    for cask in "$@"; do
+        if ! brew install --cask "$cask"; then
+            echo "Warning: failed to install cask: ${cask}"
+            failed_casks+=("$cask")
+        fi
+    done
+}
+
 HOMEBREW_ACCEPT_EULA=Y brew install "${packages[@]}"
-brew install --cask "${apps[@]}"
-brew install --cask "${fonts[@]}"
+install_casks "${casks[@]}"
 brew cleanup
 
 uv_tools=(
