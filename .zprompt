@@ -5,8 +5,10 @@ source "$HOME/.shared_prompt"
 PS1="\$(prompt_venv)"
 PS1+="%{${bold}%}"$'\n'
 PS1+="%{${userStyle}%}%n"
-PS1+="%{${white}%} at "
-PS1+="%{${hostStyle}%}%m"
+if [[ -n "${SSH_TTY}${SSH_CONNECTION}" ]]; then
+    PS1+="%{${white}%} at "
+    PS1+="%{${hostStyle}%}%m"
+fi
 PS1+="%{${white}%} in "
 PS1+="%{${green}%}%~"
 PS1+="\$(prompt_git)"
